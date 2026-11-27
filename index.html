@@ -30,12 +30,26 @@ select{width:100%;padding:13px 14px;font-size:17px;border:1px solid #ccc;border-
 .hidden{display:none!important}
 .next-button{width:100%;margin-top:18px}
 .notice{font-size:13px;line-height:1.5;color:#666;margin-top:14px}
+.data-section{margin-top:32px}
+.data-group{margin-top:24px}
+.data-group-title{font-size:18px;font-weight:bold;margin:0 0 12px;overflow-wrap:anywhere}
+.data-table-wrap{overflow-x:auto;margin-bottom:18px}
+.data-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.data-table th,.data-table td{border:1px solid #ddd;padding:11px 8px;text-align:center;overflow-wrap:anywhere}
+.data-table th{background:#f7f7f7;font-weight:700}
+.data-table td:first-child,.data-table th:first-child{width:25%}
+.data-table td{font-size:16px}
+.data-extra{border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:12px}
+.data-extra-title{font-size:14px;color:#666;margin:0 0 8px}
+.data-extra-value{font-size:22px;font-weight:bold;overflow-wrap:anywhere}
+.data-empty{font-size:14px;color:#666;line-height:1.5;margin:16px 0 0}
 @media(max-width:500px){
 .container{padding-top:24px}
 .question-card{margin-top:38px;padding:30px 20px 22px;border:1px solid #ddd;border-radius:14px}
 .verb{font-size:30px}
 .question{font-size:20px}
 .english{font-size:23px}
+.data-table th,.data-table td{padding:10px 6px;font-size:14px}
 }
 </style>
 </head>
@@ -64,6 +78,24 @@ select{width:100%;padding:13px 14px;font-size:17px;border:1px solid #ccc;border-
 </div>
 
 <button class="next-button" id="nextButton" type="button" disabled>Show the answer</button>
+</section>
+
+<section class="panel data-section">
+<p class="panel-title">Conjugation data</p>
+
+<label class="selector-label" for="dataVerbSelect">Choose verb</label>
+<select id="dataVerbSelect" disabled>
+<option value="random">Random</option>
+</select>
+
+<label class="selector-label" for="dataFormSelect" style="margin-top:16px">Choose forms</label>
+<select id="dataFormSelect" disabled>
+<option value="random">Random</option>
+</select>
+
+<div id="conjugationDataDisplay">
+<p class="data-empty">Import verb data to view conjugations.</p>
+</div>
 </section>
 
 <section class="panel">
@@ -103,6 +135,10 @@ const englishPersons = ["I","you","he","we","they"];
 
 const verbSelect = document.getElementById("verbSelect");
 const formSelect = document.getElementById("formSelect");
+const dataVerbSelect = document.getElementById("dataVerbSelect");
+const dataFormSelect = document.getElementById("dataFormSelect");
+const conjugationDataDisplay = document.getElementById("conjugationDataDisplay");
+
 const verbDisplay = document.getElementById("verbDisplay");
 const questionDisplay = document.getElementById("questionDisplay");
 const englishDisplay = document.getElementById("englishDisplay");
@@ -273,6 +309,63 @@ function populateFormSelect() {
   }
 }
 
+function populateDataVerbSelect() {
+  const currentValue = dataVerbSelect.value;
+  dataVerbSelect.innerHTML = "";
+
+  const randomOption = document.createElement("option");
+  randomOption.value = "random";
+  randomOption.textContent = "Random";
+  dataVerbSelect.appendChild(randomOption);
+
+  Object.keys(verbs).forEach(verb => {
+    const option = document.createElement("option");
+    option.value = verb;
+    option.textContent = verb;
+    dataVerbSelect.appendChild(option);
+  });
+
+  dataVerbSelect.disabled = Object.keys(verbs).length === 0;
+
+  if (verbs[currentValue]) {
+    dataVerbSelect.value = currentValue;
+  } else {
+    dataVerbSelect.value = "random";
+  }
+}
+
+function populateDataFormSelect() {
+  const currentValue = dataFormSelect.value;
+  dataFormSelect.innerHTML = "";
+
+  const randomOption = document.createElement("option");
+  randomOption.value = "random";
+  randomOption.textContent = "Random";
+  dataFormSelect.appendChild(randomOption);
+
+  questionTypes.forEach(group => {
+    const option = document.createElement("option");
+    option.value = group.key;
+    option.textContent = group.label;
+    dataFormSelect.appendChild(option);
+  });
+
+  extraQuestions.forEach(group => {
+    const option = document.createElement("option");
+    option.value = "extra|" + group.key;
+    option.textContent = group.label;
+    dataFormSelect.appendChild(option);
+  });
+
+  dataFormSelect.disabled = Object.keys(verbs).length === 0;
+
+  if ([...dataFormSelect.options].some(option => option.value === currentValue)) {
+    dataFormSelect.value = currentValue;
+  } else {
+    dataFormSelect.value = "random";
+  }
+}
+
 function updateDataStatus(message) {
   const count = Object.keys(verbs).length;
 
@@ -403,58 +496,266 @@ function handleMainButton() {
   }
 }
 
-fileInput.addEventListener("change", async () => {
-  const file = fileInput.files && fileInput.files[0];
+function createConjugationTable(verbData, categoryKey) {
+  const tableWrap = document.createElement("div");
+  tableWrap.className = "data-table-wrap";
 
-  if (!file) return;
+  const table = document.createElement("table");
+  table.className = "data-table";
 
-  try {
-    const text = await file.text();
-    const imported = parseVerbText(text);
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
 
-    saveVerbs(imported);
-    verbs = imported;
+  ["Person", "S.", "Pl."].forEach(text => {
+    const th = document.createElement("th");
+    th.textContent = text;
+    headerRow.appendChild(th);
+  });
 
-    populateVerbSelect();
-    populateFormSelect();
-    updateDataStatus("Imported from " + file.name + ".");
-    nextButton.disabled = false;
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
 
-    generateQuestion();
-  } catch (error) {
-    dataStatus.textContent = "Import failed: " + error.message;
-  }
+  const tbody = document.createElement("tbody");
 
-  fileInput.value = "";
-});
+  const rows = [
+    {number:"1", singular:"yo", plural:"nosotros"},
+    {number:"2", singular:"tú", plural:"ellos"},
+    {number:"3", singular:"él", plural:null}
+  ];
 
-nextButton.addEventListener("click", handleMainButton);
+  rows.forEach(rowData => {
+    const row = document.createElement("tr");
 
-verbSelect.addEventListener("change", () => {
-  if (verbSelect.value !== "random") {
-    formSelect.value = "random";
-  }
+    const numberCell = document.createElement("td");
+    numberCell.textContent = rowData.number;
+    row.appendChild(numberCell);
 
-  generateQuestion();
-});
+    const singularCell = document.createElement("td");
+    singularCell.textContent = verbData[categoryKey][rowData.singular] || "—";
+    row.appendChild(singularCell);
 
-formSelect.addEventListener("change", () => {
-  if (formSelect.value !== "random") {
-    verbSelect.value = "random";
-  }
+    const pluralCell = document.createElement("td");
+    pluralCell.textContent = rowData.plural
+      ? verbData[categoryKey][rowData.plural] || "—"
+      : "—";
+    row.appendChild(pluralCell);
 
-  generateQuestion();
-});
+    tbody.appendChild(row);
+  });
 
-verbs = loadSavedVerbs();
-populateVerbSelect();
-populateFormSelect();
+  table.appendChild(tbody);
+  tableWrap.appendChild(table);
 
-if (Object.keys(verbs).length > 0) {
-  updateDataStatus("Loaded from Local Storage.");
-  nextButton.disabled = false;
-  generateQuestion();
+  return tableWrap;
 }
+
+function createExtraDisplay(verbData, extraKey) {
+  const box = document.createElement("div");
+  box.className = "data-extra";
+
+  const title = document.createElement("p");
+  title.className = "data-extra-title";
+
+  const group = extraQuestions.find(item => item.key === extraKey);
+  title.textContent = group ? group.label : extraKey;
+
+  const value = document.createElement("div");
+  value.className = "data-extra-value";
+  value.textContent = verbData.extra[extraKey] || "—";
+
+  box.appendChild(title);
+  box.appendChild(value);
+
+  return box;
+}
+
+function appendCategoryDisplay(container, verbName, verbData, categoryKey) {
+  const group = questionTypes.find(item => item.key === categoryKey);
+
+  if (!group || !verbData[categoryKey]) return;
+
+  const section = document.createElement("div");
+  section.className = "data-group";
+
+  const title = document.createElement("h3");
+  title.className = "data-group-title";
+  title.textContent = verbName + " — " + group.label;
+
+  section.appendChild(title);
+  section.appendChild(createConjugationTable(verbData, categoryKey));
+  container.appendChild(section);
+}
+
+function appendExtraDisplay(container, verbName, verbData, extraKey) {
+  if (!verbData.extra || !verbData.extra[extraKey]) return;
+
+  const section = document.createElement("div");
+  section.className = "data-group";
+
+  const title = document.createElement("h3");
+  title.className = "data-group-title";
+  title.textContent = verbName;
+
+  section.appendChild(title);
+  section.appendChild(createExtraDisplay(verbData, extraKey));
+  container.appendChild(section);
+}
+
+function renderConjugationData() {
+  conjugationDataDisplay.innerHTML = "";
+
+  if (Object.keys(verbs).length === 0) {
+    const message = document.createElement("p");
+    message.className = "data-empty";
+    message.textContent = "Import verb data to view conjugations.";
+    conjugationDataDisplay.appendChild(message);
+    return;
+  }
+
+  const selectedVerb = dataVerbSelect.value;
+  const selectedForm = dataFormSelect.value;
+
+  if (selectedVerb === "random" && selectedForm === "random") {
+    const message = document.createElement("p");
+    message.className = "data-empty";
+    message.textContent = "Choose a verb or form to view conjugation data.";
+    conjugationDataDisplay.appendChild(message);
+    return;
+  }
+
+  const verbNames = selectedVerb === "random"
+    ? Object.keys(verbs)
+    : [selectedVerb];
+
+  if (selectedForm === "random") {
+    verbNames.forEach(verbName => {
+      const verbData = verbs[verbName];
+
+      questionTypes.forEach(group => {
+        appendCategoryDisplay(
+          conjugationDataDisplay,
+          verbName,
+          verbData,
+          group.key
+        );
+      });
+
+      extraQuestions.forEach(group => {
+        appendExtraDisplay(
+          conjugationDataDisplay,
+          verbName,
+          verbData,
+          group.key
+        );
+      });
+    });
+
+    return;
+  }
+
+  if (selectedForm.startsWith("extra|")) {
+    const extraKey = selectedForm.split("|")[1];
+
+    verbNames.forEach(verbName => {
+      appendExtraDisplay(
+        conjugationDataDisplay,
+        verbName,
+        verbs[verbName],
+        extraKey
+      );
+    });
+
+    return;
+  }
+
+  verbNames.forEach(verbName => {
+    appendCategoryDisplay(
+      conjugationDataDisplay,
+      verbName,
+      verbs[verbName],
+      selectedForm
+    );
+  });
+}
+}
+
+function appendExtraDisplay(container, verbName, verbData, selectedForm) {
+  const extraForms = {
+    gerundio: "Gerundio",
+    participio: "Participio",
+    imperativoTú: "Imperativo tú"
+  };
+
+  Object.entries(extraForms).forEach(([key, label]) => {
+    if (selectedForm !== "Random" && selectedForm !== key) {
+      return;
+    }
+
+    const value = verbData[key];
+
+    if (!value) {
+      return;
+    }
+
+    const group = document.createElement("div");
+    group.className = "data-group";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `${verbName} — ${label}`;
+    group.appendChild(heading);
+
+    const valueElement = document.createElement("p");
+    valueElement.className = "data-extra";
+    valueElement.textContent = value;
+
+    group.appendChild(valueElement);
+    container.appendChild(group);
+  });
+}
+
+function renderConjugationData() {
+  conjugationDataDisplay.innerHTML = "";
+
+  const selectedVerb = dataVerbSelect.value;
+  const selectedForm = dataFormSelect.value;
+
+  const verbNames =
+    selectedVerb === "Random"
+      ? Object.keys(verbs)
+      : [selectedVerb];
+
+  if (verbNames.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "data-empty";
+    emptyMessage.textContent = "No conjugation data available.";
+    conjugationDataDisplay.appendChild(emptyMessage);
+    return;
+  }
+
+  verbNames.forEach(verbName => {
+    appendCategoryDisplay(
+      conjugationDataDisplay,
+      verbName,
+      verbs[verbName],
+      selectedForm
+    );
+
+    appendExtraDisplay(
+      conjugationDataDisplay,
+      verbName,
+      verbs[verbName],
+      selectedForm
+    );
+  });
+}
+
+dataVerbSelect.addEventListener("change", renderConjugationData);
+dataFormSelect.addEventListener("change", renderConjugationData);
+
+populateDataVerbSelect();
+populateDataFormSelect();
+renderConjugationData();
+  
 </script>
 </body>
 </html>

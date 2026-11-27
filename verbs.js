@@ -1,1042 +1,351 @@
-const verbs = {
-
-  estar: {
-    presente: {
-      yo: "estoy",
-      tú: "estás",
-      él: "está",
-      nosotros: "estamos",
-      ellos: "están"
-    },
-
-    futuro: {
-      yo: "estaré",
-      tú: "estarás",
-      él: "estará",
-      nosotros: "estaremos",
-      ellos: "estarán"
-    },
-
-    preterito: {
-      yo: "estuve",
-      tú: "estuviste",
-      él: "estuvo",
-      nosotros: "estuvimos",
-      ellos: "estuvieron"
-    },
-
-    imperfecto: {
-      yo: "estaba",
-      tú: "estabas",
-      él: "estaba",
-      nosotros: "estábamos",
-      ellos: "estaban"
-    },
-
-    condicional: {
-      yo: "estaría",
-      tú: "estarías",
-      él: "estaría",
-      nosotros: "estaríamos",
-      ellos: "estarían"
-    },
-
-    subjuntivoPresente: {
-      yo: "esté",
-      tú: "estés",
-      él: "esté",
-      nosotros: "estemos",
-      ellos: "estén"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "estuviera",
-      tú: "estuvieras",
-      él: "estuviera",
-      nosotros: "estuviéramos",
-      ellos: "estuvieran"
-    },
-
-    extra: {
-      gerundio: "estando",
-      participio: "estado",
-      imperativoTú: "está"
-    }
-  },
-
-
-  ser: {
-    presente: {
-      yo: "soy",
-      tú: "eres",
-      él: "es",
-      nosotros: "somos",
-      ellos: "son"
-    },
-
-    futuro: {
-      yo: "seré",
-      tú: "serás",
-      él: "será",
-      nosotros: "seremos",
-      ellos: "serán"
-    },
-
-    preterito: {
-      yo: "fui",
-      tú: "fuiste",
-      él: "fue",
-      nosotros: "fuimos",
-      ellos: "fueron"
-    },
-
-    imperfecto: {
-      yo: "era",
-      tú: "eras",
-      él: "era",
-      nosotros: "éramos",
-      ellos: "eran"
-    },
-
-    condicional: {
-      yo: "sería",
-      tú: "serías",
-      él: "sería",
-      nosotros: "seríamos",
-      ellos: "serían"
-    },
-
-    subjuntivoPresente: {
-      yo: "sea",
-      tú: "seas",
-      él: "sea",
-      nosotros: "seamos",
-      ellos: "sean"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "fuera",
-      tú: "fueras",
-      él: "fuera",
-      nosotros: "fuéramos",
-      ellos: "fueran"
-    },
-
-    extra: {
-      gerundio: "siendo",
-      participio: "sido",
-      imperativoTú: "sé"
-    }
-  },
-
-
-  tener: {
-    presente: {
-      yo: "tengo",
-      tú: "tienes",
-      él: "tiene",
-      nosotros: "tenemos",
-      ellos: "tienen"
-    },
-
-    futuro: {
-      yo: "tendré",
-      tú: "tendrás",
-      él: "tendrá",
-      nosotros: "tendremos",
-      ellos: "tendrán"
-    },
-
-    preterito: {
-      yo: "tuve",
-      tú: "tuviste",
-      él: "tuvo",
-      nosotros: "tuvimos",
-      ellos: "tuvieron"
-    },
-
-    imperfecto: {
-      yo: "tenía",
-      tú: "tenías",
-      él: "tenía",
-      nosotros: "teníamos",
-      ellos: "tenían"
-    },
-
-    condicional: {
-      yo: "tendría",
-      tú: "tendrías",
-      él: "tendría",
-      nosotros: "tendríamos",
-      ellos: "tendrían"
-    },
-
-    subjuntivoPresente: {
-      yo: "tenga",
-      tú: "tengas",
-      él: "tenga",
-      nosotros: "tengamos",
-      ellos: "tengan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "tuviera",
-      tú: "tuvieras",
-      él: "tuviera",
-      nosotros: "tuviéramos",
-      ellos: "tuvieran"
-    },
-
-    extra: {
-      gerundio: "teniendo",
-      participio: "tenido",
-      imperativoTú: "ten"
-    }
-  },
-
-
-  haber: {
-    presente: {
-      yo: "he",
-      tú: "has",
-      él: "ha",
-      nosotros: "hemos",
-      ellos: "han"
-    },
-
-    futuro: {
-      yo: "habré",
-      tú: "habrás",
-      él: "habrá",
-      nosotros: "habremos",
-      ellos: "habrán"
-    },
-
-    preterito: {
-      yo: "hube",
-      tú: "hubiste",
-      él: "hubo",
-      nosotros: "hubimos",
-      ellos: "hubieron"
-    },
-
-    imperfecto: {
-      yo: "había",
-      tú: "habías",
-      él: "había",
-      nosotros: "habíamos",
-      ellos: "habían"
-    },
-
-    condicional: {
-      yo: "habría",
-      tú: "habrías",
-      él: "habría",
-      nosotros: "habríamos",
-      ellos: "habrían"
-    },
-
-    subjuntivoPresente: {
-      yo: "haya",
-      tú: "hayas",
-      él: "haya",
-      nosotros: "hayamos",
-      ellos: "hayan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "hubiera",
-      tú: "hubieras",
-      él: "hubiera",
-      nosotros: "hubiéramos",
-      ellos: "hubieran"
-    },
-
-    extra: {
-      gerundio: "habiendo",
-      participio: "habido",
-      imperativoTú: "he"
-    }
-  },
-
-
-  hacer: {
-    presente: {
-      yo: "hago",
-      tú: "haces",
-      él: "hace",
-      nosotros: "hacemos",
-      ellos: "hacen"
-    },
-
-    futuro: {
-      yo: "haré",
-      tú: "harás",
-      él: "hará",
-      nosotros: "haremos",
-      ellos: "harán"
-    },
-
-    preterito: {
-      yo: "hice",
-      tú: "hiciste",
-      él: "hizo",
-      nosotros: "hicimos",
-      ellos: "hicieron"
-    },
-
-    imperfecto: {
-      yo: "hacía",
-      tú: "hacías",
-      él: "hacía",
-      nosotros: "hacíamos",
-      ellos: "hacían"
-    },
-
-    condicional: {
-      yo: "haría",
-      tú: "harías",
-      él: "haría",
-      nosotros: "haríamos",
-      ellos: "harían"
-    },
-
-    subjuntivoPresente: {
-      yo: "haga",
-      tú: "hagas",
-      él: "haga",
-      nosotros: "hagamos",
-      ellos: "hagan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "hiciera",
-      tú: "hicieras",
-      él: "hiciera",
-      nosotros: "hiciéramos",
-      ellos: "hicieran"
-    },
-
-    extra: {
-      gerundio: "haciendo",
-      participio: "hecho",
-      imperativoTú: "haz"
-    }
-  },
-
-
-  poder: {
-    presente: {
-      yo: "puedo",
-      tú: "puedes",
-      él: "puede",
-      nosotros: "podemos",
-      ellos: "pueden"
-    },
-
-    futuro: {
-      yo: "podré",
-      tú: "podrás",
-      él: "podrá",
-      nosotros: "podremos",
-      ellos: "podrán"
-    },
-
-    preterito: {
-      yo: "pude",
-      tú: "pudiste",
-      él: "pudo",
-      nosotros: "pudimos",
-      ellos: "pudieron"
-    },
-
-    imperfecto: {
-      yo: "podía",
-      tú: "podías",
-      él: "podía",
-      nosotros: "podíamos",
-      ellos: "podían"
-    },
-
-    condicional: {
-      yo: "podría",
-      tú: "podrías",
-      él: "podría",
-      nosotros: "podríamos",
-      ellos: "podrían"
-    },
-
-    subjuntivoPresente: {
-      yo: "pueda",
-      tú: "puedas",
-      él: "pueda",
-      nosotros: "podamos",
-      ellos: "puedan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "pudiera",
-      tú: "pudieras",
-      él: "pudiera",
-      nosotros: "pudiéramos",
-      ellos: "pudieran"
-    },
-
-    extra: {
-      gerundio: "pudiendo",
-      participio: "podido",
-      imperativoTú: "puede"
-    }
-  },
-
-
-  decir: {
-    presente: {
-      yo: "digo",
-      tú: "dices",
-      él: "dice",
-      nosotros: "decimos",
-      ellos: "dicen"
-    },
-
-    futuro: {
-      yo: "diré",
-      tú: "dirás",
-      él: "dirá",
-      nosotros: "diremos",
-      ellos: "dirán"
-    },
-
-    preterito: {
-      yo: "dije",
-      tú: "dijiste",
-      él: "dijo",
-      nosotros: "dijimos",
-      ellos: "dijeron"
-    },
-
-    imperfecto: {
-      yo: "decía",
-      tú: "decías",
-      él: "decía",
-      nosotros: "decíamos",
-      ellos: "decían"
-    },
-
-    condicional: {
-      yo: "diría",
-      tú: "dirías",
-      él: "diría",
-      nosotros: "diríamos",
-      ellos: "dirían"
-    },
-
-    subjuntivoPresente: {
-      yo: "diga",
-      tú: "digas",
-      él: "diga",
-      nosotros: "digamos",
-      ellos: "digan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "dijera",
-      tú: "dijeras",
-      él: "dijera",
-      nosotros: "dijéramos",
-      ellos: "dijeran"
-    },
-
-    extra: {
-      gerundio: "diciendo",
-      participio: "dicho",
-      imperativoTú: "di"
-    }
-  },
-
-
-  ir: {
-    presente: {
-      yo: "voy",
-      tú: "vas",
-      él: "va",
-      nosotros: "vamos",
-      ellos: "van"
-    },
-
-    futuro: {
-      yo: "iré",
-      tú: "irás",
-      él: "irá",
-      nosotros: "iremos",
-      ellos: "irán"
-    },
-
-    preterito: {
-      yo: "fui",
-      tú: "fuiste",
-      él: "fue",
-      nosotros: "fuimos",
-      ellos: "fueron"
-    },
-
-    imperfecto: {
-      yo: "iba",
-      tú: "ibas",
-      él: "iba",
-      nosotros: "íbamos",
-      ellos: "iban"
-    },
-
-    condicional: {
-      yo: "iría",
-      tú: "irías",
-      él: "iría",
-      nosotros: "iríamos",
-      ellos: "irían"
-    },
-
-    subjuntivoPresente: {
-      yo: "vaya",
-      tú: "vayas",
-      él: "vaya",
-      nosotros: "vayamos",
-      ellos: "vayan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "fuera",
-      tú: "fueras",
-      él: "fuera",
-      nosotros: "fuéramos",
-      ellos: "fueran"
-    },
-
-    extra: {
-      gerundio: "yendo",
-      participio: "ido",
-      imperativoTú: "ve"
-    }
-  },
-
-
-  dar: {
-    presente: {
-      yo: "doy",
-      tú: "das",
-      él: "da",
-      nosotros: "damos",
-      ellos: "dan"
-    },
-
-    futuro: {
-      yo: "daré",
-      tú: "darás",
-      él: "dará",
-      nosotros: "daremos",
-      ellos: "darán"
-    },
-
-    preterito: {
-      yo: "di",
-      tú: "diste",
-      él: "dio",
-      nosotros: "dimos",
-      ellos: "dieron"
-    },
-
-    imperfecto: {
-      yo: "daba",
-      tú: "dabas",
-      él: "daba",
-      nosotros: "dábamos",
-      ellos: "daban"
-    },
-
-    condicional: {
-      yo: "daría",
-      tú: "darías",
-      él: "daría",
-      nosotros: "daríamos",
-      ellos: "darían"
-    },
-
-    subjuntivoPresente: {
-      yo: "dé",
-      tú: "des",
-      él: "dé",
-      nosotros: "demos",
-      ellos: "den"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "diera",
-      tú: "dieras",
-      él: "diera",
-      nosotros: "diéramos",
-      ellos: "dieran"
-    },
-
-    extra: {
-      gerundio: "dando",
-      participio: "dado",
-      imperativoTú: "da"
-    }
-  },
-
-
-  hablar: {
-    presente: {
-      yo: "hablo",
-      tú: "hablas",
-      él: "habla",
-      nosotros: "hablamos",
-      ellos: "hablan"
-    },
-
-    futuro: {
-      yo: "hablaré",
-      tú: "hablarás",
-      él: "hablará",
-      nosotros: "hablaremos",
-      ellos: "hablarán"
-    },
-
-    preterito: {
-      yo: "hablé",
-      tú: "hablaste",
-      él: "habló",
-      nosotros: "hablamos",
-      ellos: "hablaron"
-    },
-
-    imperfecto: {
-      yo: "hablaba",
-      tú: "hablabas",
-      él: "hablaba",
-      nosotros: "hablábamos",
-      ellos: "hablaban"
-    },
-
-    condicional: {
-      yo: "hablaría",
-      tú: "hablarías",
-      él: "hablaría",
-      nosotros: "hablaríamos",
-      ellos: "hablarían"
-    },
-
-    subjuntivoPresente: {
-      yo: "hable",
-      tú: "hables",
-      él: "hable",
-      nosotros: "hablemos",
-      ellos: "hablen"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "hablara",
-      tú: "hablaras",
-      él: "hablara",
-      nosotros: "habláramos",
-      ellos: "hablaran"
-    },
-
-    extra: {
-      gerundio: "hablando",
-      participio: "hablado",
-      imperativoTú: "habla"
-    }
-  },
-
-
-  comer: {
-    presente: {
-      yo: "como",
-      tú: "comes",
-      él: "come",
-      nosotros: "comemos",
-      ellos: "comen"
-    },
-
-    futuro: {
-      yo: "comeré",
-      tú: "comerás",
-      él: "comerá",
-      nosotros: "comeremos",
-      ellos: "comerán"
-    },
-
-    preterito: {
-      yo: "comí",
-      tú: "comiste",
-      él: "comió",
-      nosotros: "comimos",
-      ellos: "comieron"
-    },
-
-    imperfecto: {
-      yo: "comía",
-      tú: "comías",
-      él: "comía",
-      nosotros: "comíamos",
-      ellos: "comían"
-    },
-
-    condicional: {
-      yo: "comería",
-      tú: "comerías",
-      él: "comería",
-      nosotros: "comeríamos",
-      ellos: "comerían"
-    },
-
-    subjuntivoPresente: {
-      yo: "coma",
-      tú: "comas",
-      él: "coma",
-      nosotros: "comamos",
-      ellos: "coman"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "comiera",
-      tú: "comieras",
-      él: "comiera",
-      nosotros: "comiéramos",
-      ellos: "comieran"
-    },
-
-    extra: {
-      gerundio: "comiendo",
-      participio: "comido",
-      imperativoTú: "come"
-    }
-  },
-
-
-  vivir: {
-    presente: {
-      yo: "vivo",
-      tú: "vives",
-      él: "vive",
-      nosotros: "vivimos",
-      ellos: "viven"
-    },
-
-    futuro: {
-      yo: "viviré",
-      tú: "vivirás",
-      él: "vivirá",
-      nosotros: "viviremos",
-      ellos: "vivirán"
-    },
-
-    preterito: {
-      yo: "viví",
-      tú: "viviste",
-      él: "vivió",
-      nosotros: "vivimos",
-      ellos: "vivieron"
-    },
-
-    imperfecto: {
-      yo: "vivía",
-      tú: "vivías",
-      él: "vivía",
-      nosotros: "vivíamos",
-      ellos: "vivían"
-    },
-
-    condicional: {
-      yo: "viviría",
-      tú: "vivirías",
-      él: "viviría",
-      nosotros: "viviríamos",
-      ellos: "vivirían"
-    },
-
-    subjuntivoPresente: {
-      yo: "viva",
-      tú: "vivas",
-      él: "viva",
-      nosotros: "vivamos",
-      ellos: "vivan"
-    },
-
-    subjuntivoImperfecto: {
-      yo: "viviera",
-      tú: "vivieras",
-      él: "viviera",
-      nosotros: "viviéramos",
-      ellos: "vivieran"
-    },
-
-    extra: {
-      gerundio: "viviendo",
-      participio: "vivido",
-      imperativoTú: "vive"
-    }
-  }
-
-};
-
-
-
-// ================================
-// 問題カテゴリー
-// ================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish Verb Practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:#fff;color:#222}
+.container{width:min(92%,620px);margin:0 auto;padding:30px 0 50px}
+h1{text-align:center;font-size:26px;margin:0 0 28px}
+.panel{border:1px solid #ddd;border-radius:12px;padding:18px;margin-bottom:20px}
+.panel-title{font-size:15px;font-weight:700;margin:0 0 12px}
+.file-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,.file-button{border:0;border-radius:8px;padding:12px 15px;font-size:15px;cursor:pointer;background:#222;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.file-button{display:inline-block}
+input[type=file]{display:none}
+.status{font-size:13px;color:#666;margin:10px 0 0;overflow-wrap:anywhere}
+label.selector-label{display:block;font-size:14px;font-weight:bold;color:#666;margin:0 0 8px}
+select{width:100%;padding:13px 14px;font-size:17px;border:1px solid #ccc;border-radius:8px;background:#fff}
+.question-card{margin-top:42px;text-align:center}
+.verb{font-size:34px;font-weight:bold;margin:0 0 18px;overflow-wrap:anywhere}
+.question{font-size:22px;min-height:32px;margin:0 0 12px}
+.english-label{font-size:12px;color:#777;letter-spacing:.04em;margin:0 0 8px}
+.english{font-size:25px;font-weight:600;min-height:34px;margin:0 0 34px}
+.answer-box{min-height:110px;display:flex;justify-content:center;align-items:center;border:1px solid #ccc;border-radius:8px;cursor:pointer;padding:18px}
+.hint{color:#666;font-size:17px}
+.answer{font-size:34px;font-weight:bold;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.next-button{width:100%;margin-top:18px}
+.notice{font-size:13px;line-height:1.5;color:#666;margin-top:14px}
+@media(max-width:500px){
+.container{padding-top:24px}
+.question-card{margin-top:38px;padding:30px 20px 22px;border:1px solid #ddd;border-radius:14px}
+.verb{font-size:30px}.question{font-size:20px}.english{font-size:23px}
+}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>Spanish Verb Practice</h1>
+
+<label class="selector-label" for="verbSelect">Choose verbs</label>
+<select id="verbSelect" disabled>
+<option value="random">Random</option>
+</select>
+
+<section class="question-card">
+<div class="verb" id="verbDisplay">Import verb data to begin</div>
+<div class="question" id="questionDisplay"></div>
+<div class="english-label">ENGLISH STRUCTURE</div>
+<div class="english" id="englishDisplay"></div>
+<div class="answer-box" id="answerBox">
+<span class="hint" id="clickText">Show the answer</span>
+<span class="answer hidden" id="answerDisplay"></span>
+</div>
+<button class="next-button hidden" id="nextButton" type="button">Next</button>
+</section>
+
+<section class="panel">
+<p class="panel-title">Verb conjugation file</p>
+<div class="file-row">
+<label class="file-button" for="fileInput">Import verb-conj.txt</label>
+<input id="fileInput" type="file" accept=".txt,text/plain">
+<button id="clearDataButton" type="button">Clear saved data</button>
+</div>
+<p class="status" id="dataStatus">No verb data loaded. Import your verb-conj.txt file.</p>
+<p class="notice">Imported data is saved in this browser's Local Storage. Import the TXT again after editing it.</p>
+</section>
+</main>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "spanishVerbConjugations_v1";
 
 const questionTypes = [
-
-  {
-    key: "presente",
-    label: "現在"
-  },
-
-  {
-    key: "futuro",
-    label: "未来"
-  },
-
-  {
-    key: "preterito",
-    label: "点過去"
-  },
-
-  {
-    key: "imperfecto",
-    label: "線過去"
-  },
-
-  {
-    key: "condicional",
-    label: "条件法"
-  },
-
-  {
-    key: "subjuntivoPresente",
-    label: "接続法現在"
-  },
-
-  {
-    key: "subjuntivoImperfecto",
-    label: "接続法過去 (-ra)"
-  }
-
+  {key:"presente", label:"現在"},
+  {key:"futuro", label:"未来"},
+  {key:"preterito", label:"点過去"},
+  {key:"imperfecto", label:"線過去"},
+  {key:"condicional", label:"条件法"},
+  {key:"subjuntivoPresente", label:"接続法現在"},
+  {key:"subjuntivoImperfecto", label:"接続法過去 (-ra)"}
 ];
-
-
-
-const persons = [
-  "yo",
-  "tú",
-  "él",
-  "nosotros",
-  "ellos"
-];
-
-
 
 const extraQuestions = [
-
-  {
-    key: "gerundio",
-    label: "現在分詞"
-  },
-
-  {
-    key: "participio",
-    label: "過去分詞"
-  },
-
-  {
-    key: "imperativoTú",
-    label: "tú 命令形"
-  }
-
+  {key:"gerundio", label:"現在分詞"},
+  {key:"participio", label:"過去分詞"},
+  {key:"imperativoTú", label:"tú 命令形"}
 ];
 
-
-
-// ================================
-// HTML要素
-// ================================
+const persons = ["yo","tú","él","nosotros","ellos"];
+const englishPersons = ["I","you","he","we","they"];
 
 const verbSelect = document.getElementById("verbSelect");
-
 const verbDisplay = document.getElementById("verbDisplay");
-
 const questionDisplay = document.getElementById("questionDisplay");
-
+const englishDisplay = document.getElementById("englishDisplay");
 const answerBox = document.getElementById("answerBox");
-
 const answerDisplay = document.getElementById("answerDisplay");
-
 const clickText = document.getElementById("clickText");
-
 const nextButton = document.getElementById("nextButton");
+const fileInput = document.getElementById("fileInput");
+const dataStatus = document.getElementById("dataStatus");
+const clearDataButton = document.getElementById("clearDataButton");
 
-
-
+let verbs = {};
 let currentAnswer = "";
 let answerVisible = false;
-
-
-
-// ================================
-// ランダム選択
-// ================================
 
 function randomItem(array) {
   return array[Math.floor(Math.random() * array.length)];
 }
 
+function parseVerbText(text) {
+  const lines = text
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line.length > 0);
 
+  const parsed = {};
+  let index = 0;
 
-// ================================
-// 新しい問題を作る
-// ================================
+  while (index < lines.length) {
+    const verbName = lines[index++];
 
-function generateQuestion() {
+    if (!/^[a-záéíóúüñ]+$/i.test(verbName)) {
+      throw new Error("Invalid verb name: " + verbName);
+    }
+    if (parsed[verbName]) {
+      throw new Error("Duplicate verb: " + verbName);
+    }
+    if (index + 7 >= lines.length) {
+      throw new Error("Incomplete data block for: " + verbName);
+    }
 
-  // 答えを隠す
-  answerVisible = false;
+    const verbData = {};
+    const categoryKeys = [
+      "presente",
+      "futuro",
+      "preterito",
+      "imperfecto",
+      "condicional",
+      "subjuntivoPresente",
+      "subjuntivoImperfecto"
+    ];
 
-  answerDisplay.classList.add("hidden");
-  nextButton.classList.add("hidden");
+    for (const category of categoryKeys) {
+      const forms = lines[index++].split(/\s+/);
+      if (forms.length !== 5) {
+        throw new Error(
+          verbName + " / " + category + ": expected 5 forms, found " + forms.length
+        );
+      }
+      verbData[category] = {};
+      persons.forEach((person, i) => {
+        verbData[category][person] = forms[i];
+      });
+    }
 
-  clickText.classList.remove("hidden");
+    const extraForms = lines[index++].split(/\s+/);
+    if (extraForms.length !== 3) {
+      throw new Error(
+        verbName + " / extra: expected 3 forms, found " + extraForms.length
+      );
+    }
 
+    verbData.extra = {
+      gerundio: extraForms[0],
+      participio: extraForms[1],
+      imperativoTú: extraForms[2]
+    };
 
-  // 動詞を決定
-
-  let selectedVerb = verbSelect.value;
-  let verbName;
-
-  if (selectedVerb === "random") {
-
-    const verbNames = Object.keys(verbs);
-
-    verbName = randomItem(verbNames);
-
-  } else {
-
-    verbName = selectedVerb;
-
+    parsed[verbName] = verbData;
   }
 
+  if (Object.keys(parsed).length === 0) {
+    throw new Error("No verbs found in the file.");
+  }
+
+  return parsed;
+}
+
+function saveVerbs(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadSavedVerbs() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return {};
+    const data = JSON.parse(saved);
+    return data && typeof data === "object" ? data : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function populateVerbSelect() {
+  const currentValue = verbSelect.value;
+  verbSelect.innerHTML = "";
+
+  const randomOption = document.createElement("option");
+  randomOption.value = "random";
+  randomOption.textContent = "Random";
+  verbSelect.appendChild(randomOption);
+
+  Object.keys(verbs).forEach(verb => {
+    const option = document.createElement("option");
+    option.value = verb;
+    option.textContent = verb;
+    verbSelect.appendChild(option);
+  });
+
+  verbSelect.disabled = Object.keys(verbs).length === 0;
+  if (verbs[currentValue]) verbSelect.value = currentValue;
+  else verbSelect.value = "random";
+}
+
+function updateDataStatus(message) {
+  const count = Object.keys(verbs).length;
+  dataStatus.textContent = count
+    ? count + " verbs loaded and saved in this browser. " + message
+    : message;
+}
+
+function getEnglishStructure(category, personIndex) {
+  const person = englishPersons[personIndex];
+
+  switch (category) {
+    case "presente":
+      return ["I do","you do","he does","we do","they do"][personIndex];
+    case "futuro":
+      return person + " will do";
+    case "preterito":
+      return person + " did";
+    case "imperfecto":
+      return ["I was doing","you were doing","he was doing","we were doing","they were doing"][personIndex];
+    case "condicional":
+      return person + " would do";
+    case "subjuntivoPresente":
+      return "that " + ["I do","you do","he does","we do","they do"][personIndex];
+    case "subjuntivoImperfecto":
+      return "if " + person + " did";
+    case "gerundio":
+      return "doing";
+    case "participio":
+      return "done";
+    case "imperativoTú":
+      return "Do!";
+    default:
+      return "";
+  }
+}
+
+function generateQuestion() {
+  if (Object.keys(verbs).length === 0) return;
+
+  answerVisible = false;
+  answerDisplay.classList.add("hidden");
+  nextButton.classList.add("hidden");
+  clickText.classList.remove("hidden");
+
+  const selectedVerb = verbSelect.value;
+  const verbName = selectedVerb === "random"
+    ? randomItem(Object.keys(verbs))
+    : selectedVerb;
 
   const verbData = verbs[verbName];
-
-
-  // 通常の時制 + extra を合わせる
-
-  const allQuestionGroups = [
-    ...questionTypes,
-    ...extraQuestions
-  ];
-
-
-  const questionGroup = randomItem(allQuestionGroups);
-
-
-  // 動詞表示
+  const allGroups = [...questionTypes, ...extraQuestions];
+  const questionGroup = randomItem(allGroups);
 
   verbDisplay.textContent = verbName;
 
-
-  // ================================
-  // 現在分詞・過去分詞・命令形
-  // ================================
-
-  if (
-    questionGroup.key === "gerundio" ||
-    questionGroup.key === "participio" ||
-    questionGroup.key === "imperativoTú"
-  ) {
-
+  if (extraQuestions.some(item => item.key === questionGroup.key)) {
     questionDisplay.textContent = questionGroup.label;
+    currentAnswer = verbData.extra[questionGroup.key];
+    englishDisplay.textContent = getEnglishStructure(questionGroup.key, 0);
+  } else {
+    const personIndex = Math.floor(Math.random() * persons.length);
+    const person = persons[personIndex];
 
-    currentAnswer =
-      verbData.extra[questionGroup.key];
-
+    questionDisplay.textContent = questionGroup.label + ": " + person;
+    currentAnswer = verbData[questionGroup.key][person];
+    englishDisplay.textContent = getEnglishStructure(questionGroup.key, personIndex);
   }
-
-
-  // ================================
-  // 通常の活用
-  // ================================
-
-  else {
-
-    const person = randomItem(persons);
-
-    questionDisplay.textContent =
-      `${questionGroup.label}: ${person}`;
-
-    currentAnswer =
-      verbData[questionGroup.key][person];
-
-  }
-
 
   answerDisplay.textContent = currentAnswer;
-
 }
 
+function showAnswer() {
+  if (answerVisible || !currentAnswer) return;
+  answerVisible = true;
+  clickText.classList.add("hidden");
+  answerDisplay.classList.remove("hidden");
+  nextButton.classList.remove("hidden");
+}
 
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
 
-// ================================
-// 答えを表示
-// ================================
-
-answerBox.addEventListener("click", () => {
-
-  if (answerVisible) {
-    return;
+  try {
+    const text = await file.text();
+    const imported = parseVerbText(text);
+    saveVerbs(imported);
+    verbs = imported;
+    populateVerbSelect();
+    updateDataStatus("Imported from " + file.name + ".");
+    generateQuestion();
+  } catch (error) {
+    dataStatus.textContent = "Import failed: " + error.message;
   }
 
-
-  answerVisible = true;
-
-
-  clickText.classList.add("hidden");
-
-  answerDisplay.classList.remove("hidden");
-
-  nextButton.classList.remove("hidden");
-
+  fileInput.value = "";
 });
 
+answerBox.addEventListener("click", showAnswer);
+nextButton.addEventListener("click", generateQuestion);
+verbSelect.addEventListener("change", generateQuestion);
 
+clearDataButton.addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  verbs = {};
+  populateVerbSelect();
+  currentAnswer = "";
+  answerVisible = false;
+  verbDisplay.textContent = "Import verb data to begin";
+  questionDisplay.textContent = "";
+  englishDisplay.textContent = "";
+  answerDisplay.textContent = "";
+  answerDisplay.classList.add("hidden");
+  clickText.classList.remove("hidden");
+  nextButton.classList.add("hidden");
+  updateDataStatus("Saved verb data cleared.");
+});
 
-// ================================
-// 次の問題
-// ================================
+verbs = loadSavedVerbs();
+populateVerbSelect();
 
-nextButton.addEventListener("click", () => {
-
+if (Object.keys(verbs).length > 0) {
+  updateDataStatus("Loaded from Local Storage.");
   generateQuestion();
-
-});
-
-
-
-// ================================
-// 動詞を変更したら新しい問題
-// ================================
-
-verbSelect.addEventListener("change", () => {
-
-  generateQuestion();
-
-});
-
-
-
-// ================================
-// 最初の問題
-// ================================
-
-generateQuestion();
+}
+</script>
+</body>
+</html>
+  

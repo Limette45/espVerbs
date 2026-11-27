@@ -49,7 +49,6 @@ select{width:100%;padding:13px 14px;font-size:17px;border:1px solid #ccc;border-
 <section class="question-card">
 <div class="verb" id="verbDisplay">Import verb data to begin</div>
 <div class="question" id="questionDisplay"></div>
-<div class="english-label">ENGLISH STRUCTURE</div>
 <div class="english" id="englishDisplay"></div>
 <div class="answer-box" id="answerBox">
 <span class="hint" id="clickText">Show the answer</span>

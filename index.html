@@ -48,6 +48,11 @@ select{width:100%;padding:13px 14px;font-size:17px;border:1px solid #ccc;border-
 <option value="random">Random</option>
 </select>
 
+<label class="selector-label" for="formSelect" style="margin-top:16px">Choose forms</label>
+<select id="formSelect" disabled>
+<option value="random">Random</option>
+</select>
+
 <section class="question-card">
 <div class="verb" id="verbDisplay">Import verb data to begin</div>
 <div class="question" id="questionDisplay"></div>
@@ -97,6 +102,7 @@ const persons = ["yo","tú","él","nosotros","ellos"];
 const englishPersons = ["I","you","he","we","they"];
 
 const verbSelect = document.getElementById("verbSelect");
+const formSelect = document.getElementById("formSelect");
 const verbDisplay = document.getElementById("verbDisplay");
 const questionDisplay = document.getElementById("questionDisplay");
 const englishDisplay = document.getElementById("englishDisplay");
@@ -233,6 +239,40 @@ function populateVerbSelect() {
   }
 }
 
+function populateFormSelect() {
+  const currentValue = formSelect.value;
+  formSelect.innerHTML = "";
+
+  const randomOption = document.createElement("option");
+  randomOption.value = "random";
+  randomOption.textContent = "Random";
+  formSelect.appendChild(randomOption);
+
+  questionTypes.forEach(group => {
+    persons.forEach(person => {
+      const option = document.createElement("option");
+      option.value = group.key + "|" + person;
+      option.textContent = group.label + ": " + person;
+      formSelect.appendChild(option);
+    });
+  });
+
+  extraQuestions.forEach(group => {
+    const option = document.createElement("option");
+    option.value = "extra|" + group.key;
+    option.textContent = group.label;
+    formSelect.appendChild(option);
+  });
+
+  formSelect.disabled = Object.keys(verbs).length === 0;
+
+  if ([...formSelect.options].some(option => option.value === currentValue)) {
+    formSelect.value = currentValue;
+  } else {
+    formSelect.value = "random";
+  }
+}
+
 function updateDataStatus(message) {
   const count = Object.keys(verbs).length;
 
@@ -300,8 +340,32 @@ function generateQuestion() {
     : selectedVerb;
 
   const verbData = verbs[verbName];
-  const allGroups = [...questionTypes, ...extraQuestions];
-  const questionGroup = randomItem(allGroups);
+  const selectedForm = formSelect.value;
+
+  let questionGroup;
+  let personIndex;
+  let person;
+
+  if (selectedForm === "random") {
+    const allGroups = [...questionTypes, ...extraQuestions];
+    questionGroup = randomItem(allGroups);
+
+    if (extraQuestions.some(item => item.key === questionGroup.key)) {
+      personIndex = 0;
+    } else {
+      personIndex = Math.floor(Math.random() * persons.length);
+    }
+  } else if (selectedForm.startsWith("extra|")) {
+    const extraKey = selectedForm.split("|")[1];
+    questionGroup = extraQuestions.find(item => item.key === extraKey);
+    personIndex = 0;
+  } else {
+    const [categoryKey, selectedPerson] = selectedForm.split("|");
+    questionGroup = questionTypes.find(item => item.key === categoryKey);
+    personIndex = persons.indexOf(selectedPerson);
+  }
+
+  if (!questionGroup) return;
 
   verbDisplay.textContent = verbName;
 
@@ -310,8 +374,7 @@ function generateQuestion() {
     currentAnswer = verbData.extra[questionGroup.key];
     englishDisplay.textContent = getEnglishStructure(questionGroup.key, 0);
   } else {
-    const personIndex = Math.floor(Math.random() * persons.length);
-    const person = persons[personIndex];
+    person = persons[personIndex];
 
     questionDisplay.textContent = questionGroup.label + ": " + person;
     currentAnswer = verbData[questionGroup.key][person];
@@ -353,6 +416,7 @@ fileInput.addEventListener("change", async () => {
     verbs = imported;
 
     populateVerbSelect();
+    populateFormSelect();
     updateDataStatus("Imported from " + file.name + ".");
     nextButton.disabled = false;
 
@@ -365,10 +429,26 @@ fileInput.addEventListener("change", async () => {
 });
 
 nextButton.addEventListener("click", handleMainButton);
-verbSelect.addEventListener("change", generateQuestion);
+
+verbSelect.addEventListener("change", () => {
+  if (verbSelect.value !== "random") {
+    formSelect.value = "random";
+  }
+
+  generateQuestion();
+});
+
+formSelect.addEventListener("change", () => {
+  if (formSelect.value !== "random") {
+    verbSelect.value = "random";
+  }
+
+  generateQuestion();
+});
 
 verbs = loadSavedVerbs();
 populateVerbSelect();
+populateFormSelect();
 
 if (Object.keys(verbs).length > 0) {
   updateDataStatus("Loaded from Local Storage.");
